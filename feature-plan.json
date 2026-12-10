@@ -86,7 +86,7 @@
     {
       "id": "feature-llm-advisory-eval",
       "title": "Multi-Provider Opt-In LLM Advisory Analysis & Evaluation CLI",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Deterministic evaluation CLI measures quantization perplexity across custom test corpora",
         "Optional provider adapter formats evaluation reports using OpenAI/Anthropic/Gemini/Ollama endpoints"
