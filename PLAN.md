@@ -61,7 +61,7 @@ Tests: `backend/tests/test_benchmarks_and_diagnostics.py`
 
 ### feature-llm-advisory-eval — Multi-Provider Opt-In LLM Advisory Analysis & Evaluation CLI
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Deterministic evaluation CLI measures quantization perplexity across custom test corpora
