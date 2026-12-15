@@ -31,10 +31,8 @@ class LLMAdvisoryService:
         """
         api_key = settings.llm_api_key.strip()
         provider = (
-            provider_override.strip().lower()
-            if provider_override
-            else settings.llm_provider.lower()
-        )
+            (provider_override or "").strip().lower()
+            or settings.llm_provider.lower())
         model = settings.llm_model
 
         grounded_points = [
