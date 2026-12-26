@@ -112,6 +112,35 @@ def test_llm_advisory_mocked_provider_request(monkeypatch):
         report = asyncio.run(llm_advisory_service.generate_advisory_report(summary))
         assert report.provider == "openai-compatible"
         assert report.analysis_text == "Mocked expert BitNet evaluation."
+
+def test_llm_advisory_provider_override_offline(monkeypatch):
+    """Verify provider_override forces offline path even with API key configured."""
+    import asyncio
+
+    monkeypatch.setattr("app.core.config.settings.llm_api_key", "test-synthetic-key")
+    monkeypatch.setattr("app.core.config.settings.llm_provider", "openai-compatible")
+
+    # provider_override='offline' should force offline-deterministic path
+    report = asyncio.run(llm_advisory_service.generate_advisory_report(
+        {"metric": "Perplexity", "relu_sqr_ppl": "17.1", "silu_ppl": "99.8"},
+        provider_override="offline",
+    ))
+    assert report.provider == "offline-deterministic"
+    assert report.is_advisory_only is True
+    assert len(report.grounded_findings) > 0
+
+    # Verify the analysis text contains key diagnostic points
+    assert "Squared ReLU" in report.analysis_text
+    assert "99.8" in report.analysis_text
+
+    # provider_override='openai' should use the external provider path
+    report2 = asyncio.run(llm_advisory_service.generate_advisory_report(
+        {"metric": "Perplexity", "relu_sqr_ppl": "17.1", "silu_ppl": "99.8"},
+        provider_override="openai",
+    ))
+    assert report2.provider == "openai"
+
+
 # CLI test added
 
 def test_llm_advise_cli_output():
