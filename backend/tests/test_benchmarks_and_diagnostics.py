@@ -94,6 +94,25 @@ def test_llm_advisory_offline_deterministic():
     assert len(report.grounded_findings) > 0
 
 
+
+
+def test_llm_advisory_offline_report_structure():
+    """Verify offline advisory report has correct structure."""
+    import asyncio
+    from app.models.schemas import AdvisoryReportResponse
+
+    summary = {
+        "metric": "Perplexity",
+        "relu_sqr_ppl": "17.1",
+        "silu_ppl": "99.8",
+    }
+    report = asyncio.run(llm_advisory_service.generate_advisory_report(summary))
+    assert isinstance(report, AdvisoryReportResponse)
+    assert report.provider == "offline-deterministic"
+    assert report.is_advisory_only is True
+    assert len(report.grounded_findings) > 0
+    assert len(report.analysis_text) > 0
+    assert report.model is not None
 def test_llm_advisory_mocked_provider_request(monkeypatch):
     """Verify provider adapter path with mocked network response."""
     import asyncio
